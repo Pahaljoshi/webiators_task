@@ -7,17 +7,17 @@ const Hero = () => {
     <div className="hero-wrapper text-white position-relative">
       <div className="hero-blob hero-blob-1"></div>
       <div className="hero-blob hero-blob-2"></div>
-      
+
       <Container className="position-relative" style={{ zIndex: 10, marginTop: '80px' }}>
         <Row className="align-items-center justify-content-between">
           <Col lg={6} className="mb-5 mb-lg-0 pe-lg-5">
-            <span className="badge bg-white bg-opacity-25 border border-white border-opacity-25 rounded-pill px-3 py-2 mb-4 d-inline-flex align-items-center gap-2 animate__animated animate__fadeInDown">
+            <span className="badge bg-white bg-opacity-25 border border-white border-opacity-25 rounded-pill px-3 py-2 mb-4 d-inline-flex align-items-center gap-2 animate__animated animate__fadeInDown mt-3">
               <span className="spinner-grow spinner-grow-sm text-info bg-white" style={{ width: '8px', height: '8px' }}></span>
               New Collection 2026
             </span>
             <h1 className="display-2 brand-font fw-bold mb-4 lh-1 shadow-sm-text animate__animated animate__fadeInUp">
-              Curating <br/>
-              <span style={{ color: 'transparent', WebkitTextStroke: '2px white' }}>The Future</span> <br/>
+              Curating <br />
+              <span style={{ color: 'transparent', WebkitTextStroke: '2px white' }}>The Future</span> <br />
               Of Premium.
             </h1>
             <p className="lead mb-5 fw-light text-white text-opacity-75 fs-4 animate__animated animate__fadeInUp" style={{ animationDelay: '0.1s' }}>
@@ -31,7 +31,7 @@ const Hero = () => {
                 View Tech
               </Link>
             </div>
-            
+
             {/* Trusted by section */}
             <div className="mt-5 pt-4 border-top border-white border-opacity-10 animate__animated animate__fadeInUp" style={{ animationDelay: '0.3s' }}>
               <p className="small text-white text-opacity-50 text-uppercase tracking-wider fw-bold mb-3">Recognized Quality</p>
@@ -43,7 +43,7 @@ const Hero = () => {
               </div>
             </div>
           </Col>
-          
+
           <Col lg={6} className="d-none d-lg-block">
             <div className="position-relative animate-float d-flex justify-content-end">
               {/* Main floating card */}
@@ -65,7 +65,7 @@ const Hero = () => {
           </Col>
         </Row>
       </Container>
-      
+
       {/* Decorative Bottom Wave */}
       <div className="position-absolute bottom-0 w-100">
         <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">

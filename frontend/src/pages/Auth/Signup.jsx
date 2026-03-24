@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Form, Button, Card, Alert, Spinner } from 'react-bootstrap';
+import { Container, Row, Col, Form, Button, Card, Spinner } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { register, clearAuthError } from '../../redux/slices/authSlice';
+import { toast } from 'react-toastify';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -18,12 +19,19 @@ const Signup = () => {
 
   const redirect = location.search ? location.search.split('=')[1] : '/';
 
+  // Show error toast whenever error changes
   useEffect(() => {
-    // Only auto-redirect if we just successfully registered and logged in, avoid loop on logout
+    if (error) {
+      toast.error(error, { toastId: 'signup-error' });
+    }
+  }, [error]);
+
+  // Redirect on successful registration
+  useEffect(() => {
     if (userInfo && !loading && !error) {
-       if (document.referrer.includes('signup') || window.location.pathname === '/signup') {
-          navigate(redirect);
-       }
+      if (window.location.pathname === '/signup') {
+        navigate(redirect);
+      }
     }
   }, [navigate, userInfo, redirect, loading, error]);
 
@@ -31,9 +39,12 @@ const Signup = () => {
     return () => { dispatch(clearAuthError()); };
   }, [dispatch]);
 
-  const submitHandler = (e) => {
+  const submitHandler = async (e) => {
     e.preventDefault();
-    dispatch(register({ name, email, password }));
+    const result = await dispatch(register({ name, email, password }));
+    if (register.fulfilled.match(result)) {
+      toast.success('Account created successfully! Welcome aboard 🚀');
+    }
   };
 
   return (
@@ -51,7 +62,6 @@ const Signup = () => {
                   <p className="text-muted">Join the premium experience</p>
                 </div>
                 
-                {error && <Alert variant="danger" className="mb-4">{error}</Alert>}
                 <Form onSubmit={submitHandler}>
                   <Form.Group className="mb-3">
                     <Form.Label className="small fw-bold text-muted">Full Name</Form.Label>
@@ -84,3 +94,4 @@ const Signup = () => {
 };
 
 export default Signup;
+

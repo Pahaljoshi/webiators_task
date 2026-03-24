@@ -3,6 +3,7 @@ import { Badge } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../../redux/slices/cartSlice';
+import { toast } from 'react-toastify';
 
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch();
@@ -67,7 +68,7 @@ const ProductCard = ({ product }) => {
             className={`btn rounded-circle d-flex align-items-center justify-content-center shadow-sm ${product.stock > 0 ? 'btn-dark text-white' : 'btn-light text-muted'}`}
             style={{ width: '40px', height: '40px', transition: 'all 0.3s' }}
             disabled={product.stock === 0}
-            onClick={() => dispatch(addToCart({ ...product, qty: 1 }))}
+            onClick={() => { dispatch(addToCart({ ...product, qty: 1 })); toast.success(`"${product.name}" added to cart! 🛒`, { autoClose: 2000 }); }}
           >
             <i className={product.stock > 0 ? "bi bi-bag-plus" : "bi bi-slash-circle"}></i>
           </button>

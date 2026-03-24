@@ -4,6 +4,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSearchKeyword } from '../../redux/slices/product/productSearch';
 import { logout } from '../../redux/slices/authSlice';
+import { toast } from 'react-toastify';
 
 const AppNavbar = () => {
   const [keyword, setKeyword] = useState('');
@@ -86,7 +87,7 @@ const AppNavbar = () => {
                 <Button
                   variant="link"
                   className={`p-0 text-decoration-none fw-medium ${!isTransparent ? 'text-danger' : 'text-white opacity-75'} hover-primary`}
-                  onClick={() => dispatch(logout())}
+                  onClick={() => { dispatch(logout()); toast.info('You have been signed out. See you soon! 👋'); }}
                 >
                   Logout
                 </Button>

@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Form, Button, Card, Alert, Spinner } from 'react-bootstrap';
+import { Container, Row, Col, Form, Button, Card, Spinner } from 'react-bootstrap';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { login, clearAuthError } from '../../redux/slices/authSlice';
+import { toast } from 'react-toastify';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -17,11 +18,18 @@ const Login = () => {
 
   const redirect = location.search ? location.search.split('=')[1] : '/';
 
+  // Show error toast whenever error changes
   useEffect(() => {
-    // Only auto-redirect if a network request just finished successfully, not if we just logged out
+    if (error) {
+      toast.error(error, { toastId: 'login-error' });
+    }
+  }, [error]);
+
+  // Redirect on successful login
+  useEffect(() => {
     if (userInfo && !loading && !error) {
-      if (document.referrer.includes('login') || window.location.pathname === '/login') {
-         navigate(redirect);
+      if (window.location.pathname === '/login') {
+        navigate(redirect);
       }
     }
   }, [navigate, userInfo, redirect, loading, error]);
@@ -30,9 +38,12 @@ const Login = () => {
     return () => { dispatch(clearAuthError()); };
   }, [dispatch]);
 
-  const submitHandler = (e) => {
+  const submitHandler = async (e) => {
     e.preventDefault();
-    dispatch(login({ email, password }));
+    const result = await dispatch(login({ email, password }));
+    if (login.fulfilled.match(result)) {
+      toast.success('Welcome back! You are now signed in. 🎉');
+    }
   };
 
   return (
@@ -50,7 +61,6 @@ const Login = () => {
                   <p className="text-muted">Sign in to your account</p>
                 </div>
                 
-                {error && <Alert variant="danger" className="mb-4">{error}</Alert>}
                 <Form onSubmit={submitHandler}>
                   <Form.Group className="mb-3">
                     <Form.Label className="small fw-bold text-muted">Email address</Form.Label>
@@ -82,3 +92,4 @@ const Login = () => {
 };
 
 export default Login;
+

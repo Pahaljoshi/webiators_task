@@ -3,6 +3,7 @@ import { Container, Row, Col, Button, Image, ListGroup, Card } from 'react-boots
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { addToCart, removeFromCart } from '../../redux/slices/cartSlice';
+import { toast } from 'react-toastify';
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -13,8 +14,9 @@ const Cart = () => {
     dispatch(addToCart({ ...item, qty: qtyDelta }));
   };
 
-  const removeFromCartHandler = (id) => {
+  const removeFromCartHandler = (id, name) => {
     dispatch(removeFromCart(id));
+    toast.warn(`"${name}" removed from cart.`, { autoClose: 2000 });
   };
 
   const checkoutHandler = () => {
@@ -84,7 +86,7 @@ const Cart = () => {
                           </div>
                         </Col>
                         <Col md={1} className="text-center">
-                          <Button variant="light" className="text-danger border-0 rounded-circle shadow-sm" onClick={() => removeFromCartHandler(item.id)}>
+                          <Button variant="light" className="text-danger border-0 rounded-circle shadow-sm" onClick={() => removeFromCartHandler(item.id, item.name)}>
                             <i className="bi bi-trash fs-5"></i>
                           </Button>
                         </Col>
